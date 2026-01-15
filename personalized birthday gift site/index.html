@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Krish Birthday 🎉</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Happy+Monkey&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+
+    <audio id="birthdaySong" loop>
+        <source src="birthday.mp3" type="audio/mp3">
+    </audio>
+
+    <button id="playBtn" onclick="playBirthdaySong()">
+        🎂 Start Birthday Song 🎉
+    </button>
+
+    <div id="header">
+        <h1>Today is Krish's birthday 🎉</h1>
+        <img id="bff-img" src="images/krish.jpg" alt="Krish">
+        <h2 id="bday-age">15 years old</h2>
+        <h4 id="bday-date">14.01.2026</h4>
+    </div>
+
+    <div class="gift-section">
+        <h2 class="gift-title">Here's how happy I am for you</h2>
+        <h3 class="gift-hint">(Hover over the gift)</h3>
+        <div class="gift-img" id="gift-img-happy"></div>
+    </div>
+
+    <div class="gift-section">
+        <h2 class="gift-title">How people react when you enter the room</h2>
+        <div class="gift-img" id="gift-img-hot"></div>
+    </div>
+
+    <div class="gift-section">
+        <h2 class="gift-title">If I had to describe you with ONE</h2>
+        <div class="gift-img" id="gift-img-genius"></div>
+    </div>
+
+    <div class="gift-section">
+        <h2 class="gift-title">This one's for you, my friend</h2>
+        <div class="gift-img" id="gift-img-cheers"></div>
+    </div>
+
+    <script>
+        function playBirthdaySong() {
+            const song = document.getElementById("birthdaySong");
+            const btn = document.getElementById("playBtn");
+
+            song.play()
+                .then(() => btn.style.display = "none")
+                .catch(error => {
+                    alert("⚠️ Audio not playing. Check file path or browser permission.");
+                    console.error(error);
+                });
+        }
+    </script>
+
+</body>
+</html>
